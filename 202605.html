@@ -16,7 +16,6 @@
   }
   .wrapper { max-width: 1100px; margin: 0 auto; padding: 40px 30px 80px; }
 
-  /* 헤더 */
   .header {
     background: linear-gradient(135deg, #2E5BFF 0%, #5C7AFF 100%);
     color: #fff; padding: 50px 40px; border-radius: 16px; margin-bottom: 40px;
@@ -26,7 +25,6 @@
   .header h1 { margin: 0 0 12px; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
   .header p { margin: 0; opacity: 0.9; font-size: 15px; }
 
-  /* 핵심 지표 카드 */
   .kpi-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px;
   }
@@ -38,7 +36,6 @@
   .kpi-card .value { font-size: 26px; font-weight: 700; color: #2E5BFF; }
   .kpi-card .sub { font-size: 12px; color: #999; margin-top: 4px; }
 
-  /* 목차 */
   .toc {
     background: #fff; border-radius: 12px; padding: 24px 30px; margin-bottom: 40px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
@@ -47,7 +44,6 @@
   .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; }
   .toc ol li { padding: 4px 0; font-size: 14px; color: #555; }
 
-  /* 섹션 */
   section { background: #fff; border-radius: 12px; padding: 32px 36px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
   section h2 { border-left: 5px solid #2E5BFF; padding-left: 14px; margin: 0 0 24px; font-size: 22px; color: #1a1a1a; }
   section h3 { font-size: 17px; color: #2E5BFF; margin: 28px 0 14px; }
@@ -56,7 +52,6 @@
   section ul { padding-left: 20px; }
   section ul li { font-size: 14.5px; margin: 6px 0; color: #444; }
 
-  /* 표 */
   table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
   thead tr { background: #2E5BFF; color: #fff; }
   thead th { padding: 12px 10px; text-align: center; font-weight: 600; }
@@ -67,12 +62,10 @@
   .badge-done { background: #E3F5EC; color: #1E8C4A; }
   .badge-progress { background: #FFF4D6; color: #C28A00; }
 
-  /* 차트 */
   .chart-box { background: #FAFBFD; padding: 24px; border-radius: 10px; margin: 20px 0; }
   .chart-box .caption { font-size: 12.5px; color: #777; text-align: center; margin-top: 10px; }
   .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
-  /* 강조 박스 */
   .callout {
     background: #F0F4FF; border-left: 4px solid #2E5BFF; padding: 16px 20px;
     border-radius: 8px; margin: 16px 0; font-size: 14px; color: #333;
@@ -80,7 +73,6 @@
   .callout.warn { background: #FFF4F4; border-left-color: #FF6B6B; }
   .callout.success { background: #E8F8F0; border-left-color: #1E8C4A; }
 
-  /* 이슈 카드 */
   .issue-card {
     background: #FAFBFD; border-radius: 10px; padding: 18px 22px; margin: 12px 0;
     border-left: 4px solid #FFB84D;
@@ -88,14 +80,12 @@
   .issue-card h4 { margin: 0 0 8px; color: #C28A00; font-size: 15px; }
   .issue-card p { margin: 6px 0; font-size: 13.5px; }
 
-  /* 6월 업무 */
   .plan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .plan-card { background: #FAFBFD; border-radius: 10px; padding: 18px 22px; border-top: 3px solid #2E5BFF; }
   .plan-card h4 { margin: 0 0 12px; color: #2E5BFF; font-size: 15px; }
   .plan-card ul { padding-left: 18px; margin: 0; }
   .plan-card li { font-size: 13.5px; margin: 5px 0; }
 
-  /* 푸터 */
   .footer { text-align: center; padding: 30px; color: #999; font-size: 13px; margin-top: 20px; }
 
   @media (max-width: 768px) {
@@ -105,49 +95,80 @@
     .header h1 { font-size: 24px; }
     section { padding: 22px 20px; }
   }
+
+  @media print {
+    @page { size: A4; margin: 12mm 10mm; }
+    html, body { background: #fff !important; font-size: 10px; line-height: 1.45; }
+    .wrapper { max-width: 100%; padding: 0; margin: 0; }
+    .header { padding: 18px 20px; margin-bottom: 14px; border-radius: 8px; box-shadow: none !important; }
+    .header h1 { font-size: 18px; }
+    .header p, .header .tag { font-size: 9px; }
+    .kpi-grid { gap: 8px; margin-bottom: 14px; }
+    .kpi-card { padding: 10px 8px; border-radius: 6px; page-break-inside: avoid; }
+    .kpi-card .value { font-size: 15px; }
+    .kpi-card .label, .kpi-card .sub { font-size: 9px; }
+    .toc { padding: 12px 16px; margin-bottom: 14px; page-break-after: avoid; }
+    .toc h3 { font-size: 11px; }
+    .toc ol { font-size: 10px; }
+    section { padding: 14px 16px; margin-bottom: 12px; border-radius: 8px; box-shadow: none !important; }
+    section h2 { font-size: 14px; margin-bottom: 10px; }
+    section h3 { font-size: 12px; margin: 14px 0 8px; }
+    section h4 { font-size: 11px; }
+    section p, section ul li { font-size: 10px; }
+    table { font-size: 9.5px; }
+    th, td { padding: 6px 8px; }
+    .callout, .issue-card { padding: 8px 12px; font-size: 9.5px; page-break-inside: avoid; }
+    .chart-box { padding: 10px; page-break-inside: avoid; }
+    .chart-box .caption { font-size: 9px; }
+    .plan-card { padding: 10px 12px; page-break-inside: avoid; }
+    .plan-card h4 { font-size: 11px; }
+    .plan-card li { font-size: 9.5px; }
+    .footer { font-size: 9px; padding: 10px 0; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    h2, h3 { page-break-after: avoid; break-after: avoid; }
+    tr { page-break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <div class="wrapper">
 
-  <!-- 헤더 -->
   <div class="header">
     <span class="tag">REPORT · 2026.05</span>
     <h1>마케팅팀 월간 업무 보고서</h1>
-    <p>📅 작성일: 2026년 5월 22일 &nbsp;|&nbsp; 📋 작성: 마케팅팀 이상희</p>
+    <p>📅 작성일: 2026년 5월 29일 &nbsp;|&nbsp; 📋 작성: 마케팅팀 이상희</p>
   </div>
 
-  <!-- 핵심 지표 -->
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="label">팔로워 순증</div>
-      <div class="value">+208명</div>
+      <div class="value">+213명</div>
       <div class="sub">전월(+144) 대비 회복세</div>
     </div>
     <div class="kpi-card">
-      <div class="label">OOS 행사 방문객</div>
-      <div class="value">400명+</div>
-      <div class="sub">시착 전환율 44.6%</div>
+      <div class="label">총 매출액</div>
+      <div class="value">3.36억</div>
+      <div class="sub">4월 대비 +2.4%</div>
     </div>
     <div class="kpi-card">
-      <div class="label">다운라이너 프로 190<br>온라인 판매</div>
-      <div class="value">+64%</div>
-      <div class="sub">행사 전 2주 → 행사 후</div>
+      <div class="label">다운라이너 프로 190<br>5월 매출</div>
+      <div class="value">+94.4%</div>
+      <div class="sub">4월 대비 약 2배 급증</div>
     </div>
     <div class="kpi-card">
-      <div class="label">최고 조회수 콘텐츠</div>
-      <div class="value">17,005</div>
-      <div class="sub">OTT 서베이 공동 작업</div>
+      <div class="label">최고 성과 스토리</div>
+      <div class="value">9.89%</div>
+      <div class="sub">씨씨레터 클릭률</div>
     </div>
   </div>
 
-  <!-- 목차 -->
   <div class="toc">
     <h3>📑 목차</h3>
     <ol>
       <li>월간 업무 개요</li>
       <li>콘텐츠 성과 및 KPI 분석</li>
       <li>팔로워 성과</li>
+      <li>유입 경로 및 매출 구조 분석</li>
       <li>홈페이지 콘텐츠 성과</li>
       <li>해외 계정 운영 현황</li>
       <li>대외 협업 및 프로젝트 현황</li>
@@ -164,12 +185,13 @@
   <section>
     <h2>1. 월간 업무 개요</h2>
     <p>5월은 캡쳐드 서울(OOS) 행사를 중심으로 사전 준비부터 현장 운영, 사후 마무리까지 전 과정을 완수한 달이었습니다. 외부 행사 스폰서십 2건(베이스드인네이처, 오티티)을 동시에 지원하며 브랜드 노출 기회를 확대하였고, 위드 꼴로르 vol.2 마무리 후 vol.3 시리즈를 정상 런칭하며 시리즈 이벤트의 연속성을 확보하였습니다.</p>
-    <p>전체 팔로워 순증은 +208로 전월(+144) 대비 큰 폭의 회복세를 보였으며, OOS 행사 부스 미리보기 릴스와 OTT 서베이 공동 작업 콘텐츠가 이번 달 성장을 견인하였습니다. 또한 AI 및 CANVA를 활용한 직접 제작 업무 비중을 크게 확대하여 외주 의존도를 낮추고 비용·시간 효율을 확보한 점이 주요 성과입니다.</p>
+    <p>전체 팔로워 순증은 <strong>+213</strong>으로 전월(+144) 대비 큰 폭의 회복세를 보였으며, 전체 매출은 <strong>336,822,500원</strong>으로 안정적 흐름을 유지하였습니다. 특히 OOS 행사 파급 효과로 다운라이너 프로 190 매출이 4월 대비 <strong>94.4% 급증</strong>하며 행사 연계 마케팅의 유효성을 입증하였습니다. 다만 인스타그램 채널 매출은 4월 대비 53.4% 감소하여 유입 콘텐츠의 질적 점검이 필요한 상황입니다.</p>
     <div class="callout">
       <strong>🎯 5월 핵심 성과</strong>
       <ul style="margin: 10px 0 0;">
         <li>캡쳐드 서울(OOS) 행사 전 과정 완수 (사전 준비 → 현장 운영(5/9~10) → 결과 보고·결산)</li>
         <li>외부 행사 스폰서십 2건 동시 지원 (베이스드인네이처 고성, 오티티)</li>
+        <li>다운라이너 프로 190 매출 4월 대비 +94.4% 급증</li>
         <li>위드 꼴로르 vol.2 마무리 및 vol.3 정상 런칭</li>
         <li>AI 바이브 코딩·CANVA 활용 제작물 다수 직접 디자인 완료</li>
         <li>카라비너 OEM 배송 정상화 (홍콩 우회 재발송 및 관세 납부 완료)</li>
@@ -213,14 +235,13 @@
     </div>
 
     <ul>
-      <li><strong>OOS 행사 부스 미리보기 릴스</strong>가 이번 달 자체 운영 콘텐츠 중 조회수·좋아요·공유·팔로우 증가 전 지표 1위. 공유 48건은 4월 다운라이너 90 입고 피드(60건)에 이어 최상위권 확산성.</li>
+      <li><strong>OOS 행사 부스 미리보기 릴스</strong>가 이번 달 자체 운영 콘텐츠 중 조회수·좋아요·공유·팔로우 증가 전 지표 1위.</li>
       <li><strong>OTT 서베이 이벤트 안내 피드</strong>가 이번 달 전체 콘텐츠 중 조회수 1위. 양 계정 동시 노출로 협업형 콘텐츠 도달 확장 효과 재확인.</li>
-      <li>에어라이트 400 야외컷 피드는 4월 시즌컬러 에어라이트 400 피드(13,197) 대비 도달 규모 감소. 브랜딩 기여 역할은 유효하나 전환 유도 메시지 보강 필요.</li>
-      <li>위드 꼴로르 vol.3 피드는 브랜딩 성격 콘텐츠로 이번 달 피드 중 가장 낮은 조회수. 브랜드 시리즈 콘텐츠의 안정적 노출 역할 수행.</li>
+      <li>에어라이트 400 야외컷 피드는 4월 시즌컬러 에어라이트 400 피드(13,197) 대비 도달 규모 감소.</li>
+      <li>위드 꼴로르 vol.3 피드는 브랜딩 성격 콘텐츠로 이번 달 피드 중 가장 낮은 조회수.</li>
     </ul>
 
     <h3>2-3. 스토리 콘텐츠별 성과</h3>
-    <p style="font-size:12.5px; color:#888;">※ 피드에서 리그램된 콘텐츠 제외, 스토리 전용 제작·업로드 콘텐츠만 대상으로 분석.</p>
     <table>
       <thead><tr><th>콘텐츠</th><th>조회수</th><th>반응</th><th>프로필 활동</th><th>링크 클릭</th><th>링크 클릭률</th></tr></thead>
       <tbody>
@@ -229,20 +250,22 @@
         <tr><td>OOS 판매 안내 (5/7) <em>직접 제작</em></td><td>1,442</td><td>6</td><td><strong>55</strong></td><td>—</td><td>—</td></tr>
         <tr><td>위드 꼴로르 (5/14)</td><td>639</td><td>11</td><td>5</td><td>—</td><td>—</td></tr>
         <tr><td>위드 꼴로르 vol.3 안내 (5/20)</td><td>932</td><td>10</td><td>15</td><td>—</td><td>—</td></tr>
-        <tr class="highlight-row"><td>썸머라이트 500 재입고 (5/20)</td><td>1,081</td><td>4</td><td>8</td><td>33</td><td>3.05%</td></tr>
+        <tr><td>썸머라이트 500 재입고 (5/20)</td><td>1,081</td><td>4</td><td>8</td><td>33</td><td>3.05%</td></tr>
+        <tr class="highlight-row"><td>씨씨레터 (5/27) 🏆</td><td>1,577</td><td>15</td><td>25</td><td><strong>156</strong></td><td><strong>9.89%</strong></td></tr>
       </tbody>
     </table>
 
     <div class="chart-box">
       <canvas id="storyChart" height="120"></canvas>
-      <div class="caption">스토리 조회수 및 프로필 활동 — 썸머라이트 500 재입고만 링크 연결, 클릭률 3.05%</div>
+      <div class="caption">스토리 조회수 및 프로필 활동 — 씨씨레터가 링크 클릭률 9.89%로 압도적 1위</div>
     </div>
 
     <ul>
-      <li><strong>썸머라이트 500 재입고 스토리</strong> — 이번 달 스토리 중 유일하게 링크 연결된 콘텐츠. 클릭률 3.05%로 4월 다운라이너 프로 190 안내 스토리와 동일 수준 전환율 발생.</li>
-      <li><strong>OOS 판매 안내 스토리</strong> — 프로필 활동 55건으로 이달 스토리 최상위.</li>
+      <li><strong>씨씨레터 스토리(5/27)</strong> — 이번 달 스토리 중 압도적 1위 성과. 라인업 비교형 정보 콘텐츠(에어라이트 vs 얼티밋라이트)가 스토리 채널에서도 강한 클릭 유도 효과를 발휘. 5월 27일 업로드된 동일 주제 저널(조회수 649회, 상세페이지 유입 25건+)과 시너지를 형성하며 콘텐츠 간 연계 효과까지 입증.</li>
+      <li><strong>썸머라이트 500 재입고 스토리</strong> — 링크 연결된 두 콘텐츠 중 하나로 클릭률 3.05% 기록.</li>
+      <li><strong>OOS 판매 안내 스토리</strong> — 프로필 활동 55건으로 행사 안내 스토리 중 최상위 기록.</li>
       <li><strong>에어라이트 400 재입고 스토리</strong> — 링크 미연결로 직접 전환 미발생, 두 달 연속 지적 사항.</li>
-      <li><strong>위드 꼴로르 시리즈</strong> — 브랜딩 콘텐츠로 일관된 도달 유지, 브랜드 관심 유저 탐색 유입에 꾸준히 기여.</li>
+      <li><strong>위드 꼴로르 시리즈</strong> — 브랜딩 콘텐츠로 일관된 도달 유지.</li>
     </ul>
 
     <h3>2-4. KPI 평가 기준 적용 결과</h3>
@@ -255,45 +278,157 @@
         <tr><td>0.3% 이상</td><td>대표 성장 자산</td><td>장기 전환 자산</td></tr>
       </tbody>
     </table>
-    <div class="callout">
-      5월 콘텐츠 전반적으로 0.01~0.16% 구간 분포, 4월(0.10~0.16%) 대비 평균 전환율 다소 하락. 행사·이벤트 안내 중심 구성으로 신규 팔로우 전환보다 기존 관심 유저 정보 탐색에 초점이 맞춰진 결과.
-      <br><br>
-      <strong>OOS 행사 부스 미리보기 릴스(0.16%)</strong>만 평균 이상 구간 진입. 6월 다운라이너 프로 190 릴스 재제작 및 다운라이너 90·프로 190 릴스 추가 제작이 0.3% 이상 구간 진입의 주요 기회.
-    </div>
   </section>
 
   <!-- 3. 팔로워 성과 -->
   <section>
-    <h2>3. 팔로워 성과 (5월 1일 ~ 5월 22일)</h2>
+    <h2>3. 팔로워 성과 (5월 1일 ~ 5월 27일)</h2>
     <div class="chart-grid-2">
       <div>
         <table>
           <tbody>
-            <tr><td><strong>기준 팔로워 수</strong></td><td>17,890명</td></tr>
-            <tr><td><strong>팔로우</strong></td><td>+419명</td></tr>
-            <tr><td><strong>팔로우 취소</strong></td><td>-211명</td></tr>
-            <tr class="highlight-row"><td><strong>순증</strong></td><td>+208명</td></tr>
-            <tr><td><strong>전월 대비 증가율</strong></td><td>약 1.18%</td></tr>
+            <tr><td><strong>기준 팔로워 수</strong></td><td>17,930명</td></tr>
+            <tr><td><strong>팔로우</strong></td><td>+425명</td></tr>
+            <tr><td><strong>팔로우 취소</strong></td><td>-212명</td></tr>
+            <tr class="highlight-row"><td><strong>순증</strong></td><td>+213명</td></tr>
+            <tr><td><strong>전월 대비 증가율</strong></td><td>약 1.20%</td></tr>
           </tbody>
         </table>
       </div>
       <div class="chart-box">
         <canvas id="followerChart"></canvas>
-        <div class="caption">3월 → 4월 → 5월 순증 추이 (+102 → +144 → +208)</div>
+        <div class="caption">3월 → 4월 → 5월 순증 추이 (+102 → +144 → +213)</div>
       </div>
     </div>
     <ul>
-      <li>전월 순증(+144) 대비 성장 폭 +208로 큰 폭의 회복세. 팔로우 취소(-211)가 전월(-139) 대비 다소 증가하였으나 팔로우 유입 폭(+419)이 이를 상회.</li>
+      <li>전월 순증(+144) 대비 성장 폭 +213으로 큰 폭의 회복세. 팔로우 취소(-212)가 전월(-139) 대비 다소 증가하였으나 팔로우 유입 폭(+425)이 이를 상회.</li>
       <li>4월 말 썸머라이트 300 입고 콘텐츠 및 5월 초 OOS 행사 시리즈가 5월 초반 팔로워 기반 확대에 직접 기여.</li>
       <li>특히 5월 8일 OOS 부스 미리보기 릴스(+27), 5월 14일 OTT 서베이 이벤트 안내(+10)가 성장 주도. 럭키 드로우 행사로 60명 이상 추가 증가.</li>
     </ul>
   </section>
 
-  <!-- 4. 홈페이지 -->
+  <!-- 4. 유입 경로 및 매출 구조 분석 (신규) -->
   <section>
-    <h2>4. 홈페이지 콘텐츠 성과</h2>
+    <h2>4. 유입 경로 및 매출 구조 분석 (5월 1일 ~ 5월 29일)</h2>
 
-    <h3>4-1. 다운라이너 프로 190 홈페이지 콘텐츠 (4/17 업로드) — 1개월 경과 시점</h3>
+    <h3>4-1. 전체 매출 현황</h3>
+    <div class="kpi-grid" style="margin-bottom:14px;">
+      <div class="kpi-card">
+        <div class="label">총 매출액</div>
+        <div class="value" style="font-size:20px;">336,822,500원</div>
+        <div class="sub">4월 대비 +2.4%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">구매 전환율</div>
+        <div class="value">3.2%</div>
+        <div class="sub">4월(3.7%) 대비 0.5%p↓</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">방문자당 매출액</div>
+        <div class="value">10,648원</div>
+        <div class="sub">안정적 흐름</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">베스트셀러 매출</div>
+        <div class="value" style="font-size:20px;">6,987만원</div>
+        <div class="sub">에어라이트 400 솔트그레이</div>
+      </div>
+    </div>
+    <p>4월 전체 매출(329,022,400원) 대비 약 +2.4% 소폭 증가하며 안정적 흐름 유지. 구매 전환율은 4월(3.7%) 대비 0.5%p 하락.</p>
+
+    <h3>4-2. 인스타그램 채널 성과 (4월 vs 5월 비교)</h3>
+    <table>
+      <thead><tr><th>항목</th><th>4월</th><th>5월 (1~29일)</th><th>증감</th></tr></thead>
+      <tbody>
+        <tr><td>유입수(방문수)</td><td>1,005회</td><td>1,106회</td><td style="color:#1E8C4A;">+10.1% ↑</td></tr>
+        <tr class="highlight-row"><td>매출액</td><td>3,205,000원</td><td>1,495,000원</td><td style="color:#FF6B6B;">-53.4% ↓</td></tr>
+        <tr><td>주문건수</td><td>8건</td><td>4건</td><td style="color:#FF6B6B;">-50% ↓</td></tr>
+        <tr><td>구매 전환율</td><td>0.8%</td><td>0.4%</td><td style="color:#FF6B6B;">-0.4%p ↓</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chart-box">
+      <canvas id="instaCompareChart" height="100"></canvas>
+      <div class="caption">인스타그램 채널 성과 — 유입은 증가했으나 매출·전환은 큰 폭 하락</div>
+    </div>
+
+    <div class="callout warn">
+      인스타그램을 통한 방문객은 4월보다 약 100명 증가했음에도 불구하고, <strong>실제 결제로 이어진 건수는 절반으로 감소</strong>. 5월 콘텐츠가 행사·이벤트 안내 중심으로 구성되며 신규 유입은 확보했으나 구매 의지가 낮은 정보 탐색형 트래픽 비중이 높았던 것으로 분석.
+    </div>
+
+    <h3>4-3. 5월 베스트셀러 및 다운라이너 프로 190 매출 분석</h3>
+
+    <h4>▸ 5월 베스트셀러 (매출 기준 1위)</h4>
+    <table>
+      <thead><tr><th>제품</th><th>매출액</th><th>주문건수</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td>에어라이트 400 - 솔트그레이</td><td>69,875,000원</td><td>154건</td></tr>
+      </tbody>
+    </table>
+    <p>5월 한 달간 압도적인 판매량을 기록하며 매출 1위 차지. 4월 시즌컬러 에어라이트 400 콘텐츠(조회수 13,197, 팔로우 +19)가 4월 최고 성과를 기록한 흐름이 5월 실제 판매로 연결된 것으로 분석.</p>
+
+    <h4>▸ 다운라이너 프로 190 4월 vs 5월 매출 비교</h4>
+    <table>
+      <thead><tr><th>구분</th><th>4월 (전체)</th><th>5월 (1~29일)</th><th>증감률</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td>총 매출액</td><td>6,670,000원</td><td>12,965,000원</td><td style="color:#1E8C4A;">+94.4% ↑</td></tr>
+        <tr><td>총 주문건수</td><td>18건</td><td>33건</td><td style="color:#1E8C4A;">+83.3% ↑</td></tr>
+        <tr><td>화이트 그레이</td><td>4,805,000원</td><td>10,350,000원</td><td style="color:#1E8C4A;">+115% ↑</td></tr>
+        <tr><td>세이지 그린</td><td>1,865,000원</td><td>2,615,000원</td><td style="color:#1E8C4A;">+40.2% ↑</td></tr>
+      </tbody>
+    </table>
+
+    <div class="chart-box">
+      <canvas id="dpSalesChart" height="100"></canvas>
+      <div class="caption">다운라이너 프로 190 4월 vs 5월 매출 비교 — 화이트그레이가 상승 주도</div>
+    </div>
+
+    <h4>▸ 5월 9일 기점 판매량 급증 추이</h4>
+    <table>
+      <thead><tr><th>기간</th><th>판매건수</th></tr></thead>
+      <tbody>
+        <tr><td>5/1 ~ 5/8 (행사 이전)</td><td>3건</td></tr>
+        <tr class="highlight-row"><td>5/9 ~ 5/29 (행사 이후)</td><td><strong>28건 (약 9배 증가)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout success">
+      OOS 행사 개최일(5/9~10)을 기점으로 판매량 폭증. 화이트 그레이는 5/9 2건을 시작으로 5/11~13 매일 2건씩 꾸준히 판매, 5/26에는 하루 4건으로 5월 최고치 기록. <strong>행사 시착 경험이 온라인 구매로 직접 전환된 것</strong>으로 분석되며, OOS 행사 결과 보고서의 "행사 후 온라인 판매 +64% 증가" 데이터와도 일치.
+    </div>
+
+    <h3>4-4. 다운라이너 프로 190 유입 경로 분석</h3>
+
+    <h4>▸ 주요 유입 채널 (상품페이지 기준)</h4>
+    <div class="chart-grid-2">
+      <div>
+        <table>
+          <thead><tr><th>유입 채널</th><th>비율</th></tr></thead>
+          <tbody>
+            <tr class="highlight-row"><td>네이버 검색 (PC/모바일 합계)</td><td><strong>약 65.9%</strong></td></tr>
+            <tr><td>직접 유입 및 즐겨찾기</td><td>약 20.1%</td></tr>
+            <tr><td>구글 검색</td><td>약 6.1%</td></tr>
+            <tr><td>인스타그램</td><td>약 2.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-box">
+        <canvas id="trafficChart"></canvas>
+        <div class="caption">유입 채널 비율</div>
+      </div>
+    </div>
+    <p>네이버 검색 유입이 압도적이며, 직접 유입(20.1%) 비중도 높아 재방문 충성 고객층 형성 확인. SNS 중에서는 인스타그램이 가장 활발한 유입 경로.</p>
+
+    <div class="callout">
+      <strong>▸ 종합 인사이트</strong><br>
+      다운라이너 프로 190은 <strong>네이버 검색을 통한 유입이 핵심</strong>이며, 5월 중순 판매량 급증은 OOS 행사 시착 경험 + 전문 캠핑 블로거 리뷰 콘텐츠 + 검색량 증대가 복합적으로 맞물린 결과로 판단.
+    </div>
+  </section>
+
+  <!-- 5. 홈페이지 -->
+  <section>
+    <h2>5. 홈페이지 콘텐츠 성과</h2>
+
+    <h3>5-1. 다운라이너 프로 190 홈페이지 콘텐츠 (4/17 업로드) — 1개월 경과 시점</h3>
     <table>
       <tbody>
         <tr><td><strong>주제</strong></td><td>다운라이너 프로 190 신제품 상세 정보 안내</td></tr>
@@ -304,56 +439,118 @@
       </tbody>
     </table>
 
-    <h3>4-2. 다운라이너 프로 190 저널 페이지 전환 분석</h3>
-    <p>2026년 4월 17일 작성된 저널 '침낭과 우모복의 경계를 넘어 — 다운라이너 프로 190' 페이지를 통한 상세페이지 유입 현황.</p>
+    <h3>5-2. 다운라이너 프로 190 저널 페이지 전환 분석</h3>
 
-  <h4>1) 저널 페이지 접속 현황</h4>
-<table>
-  <thead><tr><th>항목</th><th>수치</th></tr></thead>
-  <tbody>
-    <tr><td>방문수</td><td>82회</td></tr>
-    <tr><td>페이지뷰(PV)</td><td>117회</td></tr>
-  </tbody>
-</table>
+    <h4>1) 저널 페이지 접속 현황</h4>
+    <table>
+      <thead><tr><th>항목</th><th>수치</th></tr></thead>
+      <tbody>
+        <tr><td>방문수</td><td>82회</td></tr>
+        <tr><td>페이지뷰(PV)</td><td>117회</td></tr>
+      </tbody>
+    </table>
 
-<h4>2) 상세페이지 및 상품 분류 유입 경로 분석</h4>
-<table>
-  <thead><tr><th>유입 경로</th><th>수치</th><th>비율</th></tr></thead>
-  <tbody>
-    <tr><td>상품 상세페이지로 직접 이동</td><td>약 9~11건</td><td>약 11~13%</td></tr>
-    <tr><td>상품 분류(카테고리) 페이지 경유</td><td>약 4건</td><td>약 4.9%</td></tr>
-    <tr><td>기타 (미전환)</td><td>—</td><td>약 82.9%</td></tr>
-  </tbody>
-</table>
+    <h4>2) 상세페이지 및 상품 분류 유입 경로 분석</h4>
+    <table>
+      <thead><tr><th>유입 경로</th><th>수치</th><th>비율</th></tr></thead>
+      <tbody>
+        <tr><td>상품 상세페이지로 직접 이동</td><td>약 9~11건</td><td>약 11~13%</td></tr>
+        <tr><td>상품 분류(카테고리) 페이지 경유</td><td>약 4건</td><td>약 4.9%</td></tr>
+        <tr><td>기타 (미전환)</td><td>—</td><td>약 82.9%</td></tr>
+      </tbody>
+    </table>
     <div class="callout">
-      4월 룩북 페이지 직접 전환율(15.61%) 대비 저널 콘텐츠는 다소 낮음. 다만 브랜드 스토리텔링 기반 정보 전달 역할 수행. <strong>룩북이 상품 전환 중심 자산이라면, 저널은 제품 이해도 및 브랜드 관여도 강화를 통한 중장기 관심 유저층 형성 보완적 자산으로 기능.</strong>
+      브랜드 스토리텔링 기반 정보 전달 역할 수행 및 상품 탐색 유입에 일정 수준 기여. <strong>저널은 제품 이해도 및 브랜드 관여도 강화를 통한 중장기 관심 유저층 형성 보완적 자산으로 기능.</strong>
     </div>
 
-    <h3>4-3. 홈페이지 운영 방향</h3>
+    <h3>5-3. 에어라이트 라인 vs 얼티밋 라이트 라인 비교 저널 (5/27 업로드) — 3일간 성과</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>주제</strong></td><td>에어라이트 라인 vs 얼티밋 라이트 라인, 뭐가 다를까요?</td></tr>
+        <tr><td><strong>성격</strong></td><td>제품 라인업 비교형 정보 콘텐츠</td></tr>
+        <tr><td><strong>목적</strong></td><td>라인업 차이점 설명을 통한 제품 선택 가이드 제공 및 상세페이지 유입 유도</td></tr>
+        <tr><td><strong>게시일</strong></td><td>2026년 5월 27일</td></tr>
+        <tr><td><strong>분석 기간</strong></td><td>5/27 ~ 5/29 (업로드 직후 3일간)</td></tr>
+      </tbody>
+    </table>
+
+    <h4>1) 저널 페이지 접속 현황</h4>
+    <table>
+      <thead><tr><th>항목</th><th>수치</th></tr></thead>
+      <tbody>
+        <tr><td>조회수(PV)</td><td>649회</td></tr>
+        <tr><td>방문자수</td><td>480명</td></tr>
+        <tr class="highlight-row"><td>평균 체류시간</td><td>1분 16초 (76초)</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>업로드 직후 3일간 약 650회 조회 기록 — 활발한 소비 흐름 확인.</li>
+      <li>평균 체류시간 76초로 일반적인 상품 목록 페이지 대비 높은 집중도 확인.</li>
+      <li>라인업 비교형 정보 콘텐츠로서 충분한 정독 행동 유발됨을 확인.</li>
+    </ul>
+
+    <h4>2) 상세페이지 유입 현황 (이동 경로)</h4>
+    <table>
+      <thead><tr><th>유입 경로</th><th>수치</th></tr></thead>
+      <tbody>
+        <tr><td>직접 이동 (저널 → 상품 상세)</td><td>14건</td></tr>
+        <tr><td>단계적 이동 (저널 → 상품 분류 → 상품 상세)</td><td>11건</td></tr>
+        <tr><td>기타 탐색 유입 (메인 화면 이동 후 상품 검색 등)</td><td>약 5~10건</td></tr>
+        <tr class="highlight-row"><td><strong>합계 (상품 상세페이지 유입)</strong></td><td><strong>25건 이상</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout success">
+      본문의 상품 링크를 통한 <strong>직접 이동 14건</strong>과 라인업 비교 내용 확인 후 상품 목록 거쳐 진입한 <strong>단계적 이동 11건</strong> 합산 시 25건 이상 상품 상세페이지 유입 발생. 기타 탐색 유입까지 포함 시 30건 이상 전환 기여. 4월 다운라이너 프로 190 저널(직접 이동 약 9~11건) 대비 직접 이동 수치 상승 확인. <strong>라인업 비교형 콘텐츠의 상세페이지 유입 유도 효과가 신제품 단독 소개형 저널 대비 더 강하게 작동</strong>.
+    </div>
+
+    <h3>5-4. 홈페이지 운영 방향</h3>
     <ul>
       <li>다운라이너 프로 190 홈페이지 콘텐츠 1개월 누적 조회수 2,524건. 향후 신제품 출시 시 룩북 + 저널 콘텐츠 병행 구조 선제 활용 효과적.</li>
-      <li>모바일 Shop 카테고리 콘텐츠 배너 미반영 문제 개선 작업 진행. <strong>5월 27일 업로드 예정 홈페이지 콘텐츠</strong>를 기점으로 모바일 환경 배너 노출 정상화 및 전환 흐름 완성 여부 6월 점검 예정.</li>
+      <li>에어라이트 vs 얼티밋라이트 라인업 비교 저널이 업로드 3일 만에 조회수 649회, 상세페이지 유입 25건 이상 기록. <strong>라인업 비교·선택 가이드형 저널 콘텐츠를 정례 운영 자산으로 활용 검토</strong>.</li>
+      <li>모바일 Shop 카테고리 콘텐츠 배너 미반영 문제 개선 작업 진행. 5월 27일 업로드 홈페이지 콘텐츠를 기점으로 모바일 환경 배너 노출 정상화 및 전환 흐름 완성 여부 6월 점검 예정.</li>
     </ul>
   </section>
 
-  <!-- 5. 해외 계정 -->
+  <!-- 6. 해외 계정 -->
   <section>
-    <h2>5. 해외 계정 운영 현황</h2>
+    <h2>6. 해외 계정 운영 현황</h2>
+
+    <h3>6-1. 5월 22일 해외 계정 콘텐츠 업로드 결과</h3>
     <ul>
-      <li>해외 인스타그램 계정 콘텐츠 업로드 <strong>5월 22일 진행 예정</strong>. 다운라이너 프로 190 야외컷으로 결정, 기존과 다른 무드로 제작·업로드 후 해외 계정 인사이트 확인 예정. 5월 22일 오후 진행 내용은 6월 보고서에 후속 반영.</li>
-      <li>해외 계정의 경우 5월 마지막 주에 프로젝트 기획 진행 중이며, 해당 기획 내용 및 실행 단계 성과는 6월 보고서에 반영 예정.</li>
-      <li>상반기 신제품 출시 일정 부재를 활용한 해외 콘텐츠 운영 집중 및 기반 구축 방향성에 따라 진행 중. 6월부터 본격적인 해외 콘텐츠 운영 흐름 구체화 예정.</li>
+      <li>마케팅팀 회의를 통해 다운라이너 프로 190 야외컷으로 업로드 진행.</li>
+      <li>기존과 다른 무드로 제작·업로드하여 해외 계정 인사이트 변화를 확인하고자 함.</li>
+    </ul>
+    <table>
+      <thead><tr><th>항목</th><th>수치</th></tr></thead>
+      <tbody>
+        <tr><td>콘텐츠</td><td>다운라이너 프로 190 야외컷 (5/22 업로드)</td></tr>
+        <tr><td>조회수 범위</td><td>50 ~ 122회 수준</td></tr>
+        <tr class="highlight-row"><td>평가</td><td style="color:#FF6B6B;"><strong>도달 매우 저조, 반응 지표 동반 하락</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      해외 계정 콘텐츠 인사이트가 국내 계정 대비 현저히 낮은 수치를 기록. 기존과 다른 무드로 제작한 야외컷 콘텐츠임에도 도달이 50~122회 수준에 머물러, <strong>단발성 콘텐츠 업로드만으로는 해외 계정 성장이 어렵다는 점</strong>이 명확히 확인됨.
+    </div>
+
+    <h3>6-2. 해외 계정 운영 방향 재정립 필요</h3>
+    <ul>
+      <li>해외 계정 전용 콘텐츠 전략 수립 필요</li>
+      <li>지속적인 콘텐츠 연구 및 마케팅 집중 운영</li>
+      <li>해외 인플루언서 협업 재추진</li>
+      <li>틱톡 등 타 채널 활용 가능성 적극 검토</li>
+      <li>5월 마지막 주에 해외 콘텐츠 프로젝트 기획 진행 중, 6월부터 본격적인 해외 계정 운영 흐름 구체화 예정.</li>
     </ul>
   </section>
 
-  <!-- 6. 대외 협업 -->
+  <!-- 7. 대외 협업 -->
   <section>
-    <h2>6. 대외 협업 및 프로젝트 현황</h2>
+    <h2>7. 대외 협업 및 프로젝트 현황</h2>
     <table>
       <thead><tr><th style="width:22%">협업처</th><th>내용</th><th style="width:12%">상태</th></tr></thead>
       <tbody>
         <tr><td>캡쳐드 서울 (OOS)</td><td style="text-align:left">행사 사전 준비, 5/9~10 현장 운영, 결과 보고서 작성, 당첨자 제품 발송, 결산 1차 진행 후 최종 지출 비용 확정 수정 완료</td><td><span class="badge badge-done">완료</span></td></tr>
-        <tr><td>베이스드인네이처 (고성 행사)</td><td style="text-align:left">부채 추가 물품·윈드배너·상품 전달(다운라이너 90, 다운라이너 프로 190) 완료, 5/23 전화 이벤트 직접 진행 예정</td><td><span class="badge badge-progress">진행 중</span></td></tr>
+        <tr><td>베이스드인네이처 (고성 행사)</td><td style="text-align:left">부채 추가 물품·윈드배너·상품 전달(다운라이너 90, 프로 190) 완료, 5/23 전화 이벤트 직접 진행 완료</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>오티티 행사</td><td style="text-align:left">추첨 상품(다운라이너 90, 프로 190) 2개 지원, 서베이 문항 작성·전달, 사은품 발송 및 결과 보고서 수령 완료</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>OTT 인스타그램 공동 작업</td><td style="text-align:left">OTT 서베이 이벤트 안내 공동 피드 업로드(5/14), 양 계정 동시 노출로 도달 17,005건 기록</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>해외 인플루언서 협찬</td><td style="text-align:left">5월 신규 인플루언서 재탐색 및 콘텐츠 방향성 조사, 5월 마지막 주 프로젝트 기획 진행 중</td><td><span class="badge badge-progress">진행 중</span></td></tr>
@@ -361,9 +558,9 @@
     </table>
   </section>
 
-  <!-- 7. 개별 업무 -->
+  <!-- 8. 개별 업무 -->
   <section>
-    <h2>7. 개별 업무 현황</h2>
+    <h2>8. 개별 업무 현황</h2>
     <table>
       <thead><tr><th>업무명</th><th>내용</th><th style="width:10%">진행률</th><th style="width:10%">상태</th></tr></thead>
       <tbody>
@@ -372,21 +569,21 @@
         <tr><td>OOS 행사 마무리</td><td style="text-align:left">결과 보고서, 당첨자 제품 발송, 결산 1차 및 최종 비용 확정 수정</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>위드 꼴로르 vol.2 마무리</td><td style="text-align:left">당첨자 발표 및 상품 배송 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>위드 꼴로르 vol.3 진행</td><td style="text-align:left">이미지 선별 및 이벤트 콘텐츠 제작 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
-        <tr><td>외부 행사 지원 (베이스드인네이처)</td><td style="text-align:left">부채·윈드배너·상품 전달, 5/23 전화 이벤트 직접 진행 예정</td><td>80%</td><td><span class="badge badge-progress">진행 중</span></td></tr>
+        <tr><td>외부 행사 지원 (베이스드인네이처)</td><td style="text-align:left">부채·윈드배너·상품 전달, 5/23 전화 이벤트 직접 진행 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>외부 행사 지원 (오티티)</td><td style="text-align:left">추첨 상품, 서베이 문항 작성·전달, 사은품 발송, 결과 보고서 확인</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>카라비너 배송 관리</td><td style="text-align:left">중국 세관 반송 → 홍콩 우회 재발송, 관세 납부 후 배송 정상 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>브랜드 콘텐츠 방향성 구체화</td><td style="text-align:left">1차 이미지·영상 방향성 조사, 2차 스토리텔링 내부 회의 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
-        <tr><td>브랜드 필름 기획</td><td style="text-align:left">기획서·자료 디자이너 전달, 규모 확대로 6/1 공개 목표 조정</td><td>80%</td><td><span class="badge badge-progress">진행 중</span></td></tr>
+        <tr><td>브랜드 필름 기획</td><td style="text-align:left">기획서·자료 디자이너 전달, 규모 확대로 6/1 공개 목표 조정</td><td>70%</td><td><span class="badge badge-progress">진행 중</span></td></tr>
         <tr><td>씨씨레터 기획·작성</td><td style="text-align:left">에어라이트 vs 얼티밋라이트 비교 분석 작성 및 디자이너 전달</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
-        <tr><td>해외 콘텐츠 기획</td><td style="text-align:left">다운라이너 프로 190 야외컷 결정, 5/22 업로드 예정</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
+        <tr><td>해외 콘텐츠 기획</td><td style="text-align:left">다운라이너 프로 190 야외컷 결정, 5/22 업로드 완료</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
         <tr><td>월말 보고서 작성</td><td style="text-align:left">5월 한 달 업무 종합 정리 및 AI 활용 보고서 수정</td><td>100%</td><td><span class="badge badge-done">완료</span></td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- 8. AI 활용 -->
+  <!-- 9. AI 활용 -->
   <section>
-    <h2>8. AI 활용 업무 현황</h2>
+    <h2>9. AI 활용 업무 현황</h2>
     <table>
       <thead><tr><th>활용 업무</th><th>활용 방식</th><th style="width:12%">상태</th></tr></thead>
       <tbody>
@@ -403,34 +600,43 @@
     </div>
   </section>
 
-  <!-- 9. 이슈 -->
+  <!-- 10. 이슈 -->
   <section>
-    <h2>9. 이슈 및 특이사항</h2>
+    <h2>10. 이슈 및 특이사항</h2>
     <div class="issue-card">
-      <h4>9-1. 카라비너 배송 지연 및 관세 이슈</h4>
+      <h4>10-1. 카라비너 배송 지연 및 관세 이슈</h4>
       <p>업체 발송 후 중국 세관에서 반송 처리. 홍콩 우회 재발송 진행, 다량 제품 해당하여 관세 납부 후 배송 정상 완료.</p>
       <p>→ 향후 해외 발송 OEM 제품 세관 통관 조건 및 관세 발생 가능성 사전 점검 프로세스 정비 필요.</p>
     </div>
     <div class="issue-card">
-      <h4>9-2. 브랜드 필름 일정 조정</h4>
+      <h4>10-2. 브랜드 필름 일정 조정</h4>
       <p>당초 5월 내 완료 목표였으나 기획 수정 과정에서 콘텐츠 규모 확대로 일정 조정.</p>
       <p>→ 6월 1일 공개 목표 진행. 브랜드가 제품을 만드는 태도와 소비자에게 전하고자 하는 메시지를 담아내는 콘텐츠로, 2~3분기 진행 예정 커스텀 이벤트의 사전 인식 기반 역할 수행 예정.</p>
     </div>
     <div class="issue-card">
-      <h4>9-3. OOS 행사 사은품 조달 후속</h4>
+      <h4>10-3. OOS 행사 사은품 조달 후속</h4>
       <p>4월 사은품 조달 이슈 후속으로 럭키 드로우 상품 업그레이드 방식 확정 진행. 행사 기간 럭키 드로우 운영을 통해 팔로워 60명 이상 증가 효과 확인.</p>
-      <p>→ 비수기 시즌인 6월부터 침낭 패커블 쇼퍼백 키링 중국 OEM 업체 발굴 및 사전 준비 진행 예정 (하반기 행사 시즌 및 커스텀 이벤트 대비).</p>
+      <p>→ 비수기 시즌인 6월부터 침낭 패커블 쇼퍼백 키링 중국 OEM 업체 발굴 및 사전 준비 진행 예정.</p>
     </div>
     <div class="issue-card">
-      <h4>9-4. CRM 마케팅 진행 지연</h4>
+      <h4>10-4. CRM 마케팅 진행 지연</h4>
       <p>카카오 비즈니스 메시지 관련 미해결 사항 개선 작업이 5월 행사 운영 업무 집중으로 본격 진행 어려웠음.</p>
       <p>→ 5월 마지막 주부터 본격 착수하여 6월 내 운영 정상화 목표. AI 활용 메시지 콘텐츠 자동화 및 개선 방향 병행 검토.</p>
     </div>
+    <div class="issue-card">
+      <h4>10-5. 해외 계정 인사이트 저조</h4>
+      <p>5월 22일 다운라이너 프로 190 야외컷 업로드 결과, 조회수가 50~122회 수준에 그치며 반응 지표 전반이 매우 낮게 나타남. 국내 계정 콘텐츠 운영 방식의 단순 연장으로는 해외 계정 성장에 한계가 있음을 확인.</p>
+      <p>→ 해외 계정만을 위한 전용 콘텐츠 전략 수립 및 지속적 마케팅 운영 필요. 6월부터 해외 타겟 유저 콘텐츠 연구, 해외 인플루언서 협업, 틱톡 등 타 채널 활용 가능성을 포함한 통합 전략 본격 진행 예정.</p>
+    </div>
+    <div class="issue-card">
+      <h4>10-6. 인스타그램 채널 매출 감소</h4>
+      <p>5월 인스타그램 채널 매출이 4월 대비 53.4% 감소(약 320만원 → 약 150만원), 구매 전환율도 0.8% → 0.4%로 절반 수준 하락. 유입수는 오히려 10% 증가했음에도 결제 전환이 부진하여, 5월 콘텐츠가 행사·이벤트 안내 중심으로 구성된 영향으로 분석됨.</p>
+      <p>→ 6월 다운라이너 프로 190 릴스 재제작 및 다운라이너 90·프로 190 릴스 추가 제작을 통해 제품 메시지 중심 콘텐츠 비중을 확대하고, 재입고 스토리 링크 연결 원칙을 정비하여 전환율 회복 도모 예정.</p>
+    </div>
   </section>
-
-  <!-- 10. OOS 행사 -->
+  <!-- 11. OOS 행사 -->
   <section>
-    <h2>10. OOS 행사 최종 결과 및 파급 효과 요약</h2>
+    <h2>11. OOS 행사 최종 결과 및 파급 효과 요약</h2>
     <p style="font-size:12.5px; color:#888;">※ 상세 내용은 별도 보고서 「OOS(Out of Seoul) 행사 최종 결과 및 파급 효과 분석」 참조.</p>
 
     <h3>가. 핵심 성과 요약</h3>
@@ -439,11 +645,17 @@
       <tbody>
         <tr><td>총 방문객</td><td><strong>400명+</strong></td><td>공식 354명 + 미집계 인원 포함 추산</td></tr>
         <tr><td>시착 전환율</td><td><strong>44.6%</strong></td><td>방문객 354명 중 158명 시착 참여</td></tr>
-        <tr class="highlight-row"><td>다운라이너 프로 190 온라인 판매 증가</td><td><strong>+64%</strong></td><td>행사 전 2주 11개 → 행사 후 18개</td></tr>
+        <tr class="highlight-row"><td>다운라이너 프로 190 온라인 판매 증가</td><td><strong>+64%</strong></td><td>행사 전 2주 11개 → 행사 후 18개 (OOS 행사 보고서 기준)</td></tr>
+        <tr><td>다운라이너 프로 190 5월 총매출</td><td><strong>12,965,000원</strong></td><td>4월 대비 +94.4% 급증</td></tr>
+        <tr><td>5월 9일 기점 판매 폭증</td><td>3건 → 28건 (약 9배)</td><td>행사 개최일(5/9~10) 이후 즉각 반영</td></tr>
         <tr><td>해외 고객 제품 문의</td><td>2건</td><td>인스타그램 스토리 시착 이미지 노출 효과</td></tr>
         <tr><td>최종 순손익</td><td>-142,416원</td><td>예산 600만 원 대비 집행률 69.4%</td></tr>
       </tbody>
     </table>
+
+    <div class="callout success">
+      OOS 행사의 파급 효과가 5월 전체 매출 분석에서도 일관되게 확인되며, 단순 14만 원 순손실을 훨씬 상회하는 매출 증대 효과(<strong>다운라이너 프로 190 단일 제품 기준 약 630만 원 매출 증가</strong>) 창출.
+    </div>
 
     <div class="chart-grid-2">
       <div class="chart-box">
@@ -477,89 +689,90 @@
     </ul>
   </section>
 
-  <!-- 11. 종합 평가 -->
+  <!-- 12. 종합 평가 -->
   <section>
-    <h2>11. 종합 평가</h2>
-    <p>5월은 OOS 행사를 중심으로 사전 준비부터 현장 운영, 사후 마무리까지 전 과정을 완수하며 외부 행사 운영 역량을 검증한 달이었습니다. OOS 행사는 총 방문객 400명 이상, 시착 전환율 44.6%를 기록하였으며, 행사 후 다운라이너 프로 190 온라인 판매가 64% 증가하는 가시적 파급 효과까지 창출하여 단순 행사 운영을 넘어 온·오프라인 연계 마케팅의 유효성을 입증함. 외부 행사 스폰서십 2건(베이스드인네이처, 오티티)을 동시에 지원하며 브랜드 노출 기회를 확대하였고, 특히 오티티 행사의 경우 단순 제품 지원을 넘어 서베이 콘텐츠 기획·전달까지 주도적으로 참여하여 행사 운영 전반에 기여하였습니다.</p>
+    <h2>12. 종합 평가</h2>
+    <p>5월은 OOS 행사를 중심으로 사전 준비부터 현장 운영, 사후 마무리까지 전 과정을 완수하며 외부 행사 운영 역량을 검증한 달이었습니다. OOS 행사는 총 방문객 400명 이상, 시착 전환율 44.6%를 기록하였으며, 행사 후 다운라이너 프로 190 매출이 5월 한 달간 4월 대비 <strong>94.4% 급증</strong>(약 670만원 → 약 1,296만원)하고 5월 9일 기점 판매량이 약 9배 폭증하는 가시적 파급 효과까지 창출하여 단순 행사 운영을 넘어 <strong>온·오프라인 연계 마케팅의 유효성을 강력히 입증</strong>함. 외부 행사 스폰서십 2건도 동시 지원하며 브랜드 노출 기회를 확대하였습니다.</p>
 
-    <p>콘텐츠 성과 측면에서는 OOS 행사 부스 미리보기 릴스(조회수 16,982, 팔로우 +27, 전환율 0.16%)와 OTT 공동 작업 피드(조회수 17,005)가 이번 달 성장을 견인하였으며, 팔로워 순증 +208로 전월 대비 큰 폭의 회복세를 보였습니다. 다만 5월 콘텐츠가 행사·이벤트 안내 중심으로 구성되어 평균 전환율은 4월 대비 다소 하락한 점, 재입고 스토리 링크 미연결 문제가 두 달 연속 지적된 점은 6월 운영 시 반드시 개선이 필요한 부분입니다.</p>
+    <p>콘텐츠 성과 측면에서는 OOS 행사 부스 미리보기 릴스(조회수 16,982, 팔로우 +27, 전환율 0.16%)와 OTT 공동 작업 피드(조회수 17,005)가 이번 달 성장을 견인하였으며, 팔로워 순증 <strong>+213</strong>으로 전월 대비 큰 폭의 회복세를 보였습니다. 홈페이지 콘텐츠 측면에서도 5월 27일 업로드한 에어라이트 vs 얼티밋라이트 라인업 비교 저널이 3일 만에 조회수 649회, 상세페이지 유입 25건 이상을 기록하며 <strong>라인업 비교형 콘텐츠의 전환 기여도가 신제품 단독 소개형 저널 대비 더 강하게 작동</strong>함을 확인. 전체 매출은 336,822,500원으로 4월 대비 소폭 증가하였으며, 특히 에어라이트 400 솔트그레이가 매출 1위(약 6,988만원)를 기록하며 시즌컬러 콘텐츠의 판매 전환 효과를 입증함.</p>
 
-    <p>AI 및 CANVA 활용 직접 제작 업무가 콘텐츠 제작 영역까지 확대되며 외주 의존도를 낮추고 비용·시간 효율을 확보한 점, 위드 꼴로르 시리즈(vol.2→vol.3)의 연속성을 확보한 점, 브랜드 필름 및 브랜드 콘텐츠 스토리텔링 기반 작업을 완료하여 6월 본격 진행 토대를 마련한 점이 주요 성과입니다.</p>
+    <div class="callout warn">
+      <strong>⚠️ 우려 지점 (6월 운영 시 반드시 개선 필요)</strong>
+      <ul style="margin: 10px 0 0;">
+        <li>① 인스타그램 채널 매출이 4월 대비 <strong>53.4% 감소</strong>(약 320만원 → 약 150만원), 구매 전환율도 0.8% → 0.4%로 절반 수준 하락. <strong>유입의 양보다 질 개선이 시급</strong></li>
+        <li>② <strong>재입고 스토리 링크 미연결</strong> 문제가 두 달 연속 지적</li>
+        <li>③ 해외 계정 콘텐츠 도달이 50~122회 수준에 머물러 <strong>해외 계정 전용 전략 수립 시급</strong></li>
+      </ul>
+    </div>
+
+    <p>또한 다운라이너 프로 190 유입 분석 결과 <strong>네이버 검색(65.9%)</strong>과 캠핑 전문 블로거 리뷰가 핵심 판매 동력으로 확인됨. AI 및 CANVA 활용 직접 제작 업무 확대, 위드 꼴로르 시리즈 연속성 확보, 브랜드 필름 기반 작업 완료 등도 주요 성과입니다.</p>
 
     <div class="callout">
       <strong>🎯 6월 핵심 과제</strong>
       <ul style="margin: 10px 0 0;">
-        <li>다운라이너 프로 190 릴스 재제작 및 다운라이너 90·프로 190 릴스 추가 제작을 통한 <strong>0.3% 이상 대표 성장 자산 콘텐츠 확보</strong></li>
-        <li>브랜드 필름 공개(6/1) — 브랜드 본질 알림 + 2~3분기 커스텀 이벤트 사전 인식 기반 마련</li>
-        <li>2~3분기 커스텀 이벤트 본격 준비 착수</li>
-        <li>모바일 Shop 카테고리 배너 노출 정상화</li>
-        <li>해외 계정 본격 운영 착수</li>
-        <li>재입고 스토리 링크 연결 원칙 정비</li>
-        <li>침낭 패커블 쇼퍼백 키링 사전 OEM 준비 (하반기 행사 대비)</li>
-        <li>CRM 마케팅 운영 정상화</li>
+        <li>① 다운라이너 프로 190 릴스 재제작 및 다운라이너 90·프로 190 릴스 추가 제작을 통한 <strong>0.3% 이상 대표 성장 자산 콘텐츠 확보</strong></li>
+        <li>② 브랜드 필름 공개(6/1)</li>
+        <li>③ 2~3분기 커스텀 이벤트 본격 준비 착수</li>
+        <li>④ 모바일 Shop 카테고리 배너 노출 정상화</li>
+        <li>⑤ 해외 계정 전용 콘텐츠 전략 수립 및 본격 운영 착수</li>
+        <li>⑥ 재입고 스토리 링크 연결 원칙 정비</li>
+        <li>⑦ 침낭 패커블 쇼퍼백 키링 사전 OEM 준비</li>
+        <li>⑧ CRM 마케팅 운영 정상화</li>
       </ul>
     </div>
   </section>
 
-  <!-- 12. 6월 예정 업무 -->
+  <!-- 13. 6월 예정 업무 -->
   <section>
-    <h2>12. 6월 주요 예정 업무</h2>
+    <h2>13. 6월 주요 예정 업무</h2>
     <div class="plan-grid">
       <div class="plan-card">
         <h4>📹 콘텐츠 제작 및 업로드</h4>
         <ul>
-          <li><strong>브랜드 필름 6월 1일 공개</strong> — 브랜드 본질 알림 + 커스텀 이벤트 사전 인식 기반</li>
+          <li><strong>브랜드 필름 6월 1일 공개</strong> — 브랜드 본질 알림 + 2~3분기 커스텀 이벤트 사전 인식 기반 마련</li>
           <li>브랜드 필름 공개 후 후속 콘텐츠(피드·스토리·릴스) 확장 운영</li>
-          <li>다운라이너 프로 190 릴스 재제작 및 업로드</li>
-          <li>다운라이너 90 + 프로 190 릴스 추가 제작 진행</li>
-          <li>씨씨레터 발송 (에어라이트 vs 얼티밋라이트 비교)</li>
+          <li>다운라이너 프로 190 릴스 재제작 및 업로드 (4월 이월 + 5월 이월)</li>
+          <li>다운라이너 90 + 프로 190 릴스 추가 제작 진행 (0.3% 이상 대표 성장 자산 콘텐츠 확보 목표)</li>
+          <li>씨씨레터 기획</li>
           <li>기존 제품군 콘텐츠 지속 운영 및 재입고 스토리 링크 연결 원칙 적용</li>
         </ul>
       </div>
       <div class="plan-card">
         <h4>🎪 커스텀 이벤트 본격 준비 (2~3분기)</h4>
         <ul>
-          <li>6월부터 커스텀 이벤트 본격 준비 착수</li>
+          <li>6월부터 커스텀 이벤트 본격 준비 착수 — 브랜드 필름을 통해 전달된 브랜드 태도·메시지가 실제 소비자 경험으로 이어지는 핵심 프로젝트</li>
           <li>이벤트 컨셉·운영 방식·참여자 동선 구체화 및 내부 기획안 정리</li>
           <li>이벤트 전용 콘텐츠(티저·안내·후기) 시리즈 운영 구조 사전 설계</li>
           <li>필요 물품·사은품·운영 인력·외부 협업처 사전 점검 및 조달 일정 수립</li>
         </ul>
       </div>
       <div class="plan-card">
-        <h4>🎁 행사 운영 및 사은품 조달</h4>
-        <ul>
-          <li>베이스드인네이처 고성 행사 5월 23일 전화 이벤트 직접 진행 및 결과 정리</li>
-          <li>외부 행사 지원 결과 종합 보고</li>
-          <li>침낭 패커블 쇼퍼백 키링 중국 OEM 업체 발굴 및 작업 진행 (하반기 행사·커스텀 이벤트 대비)</li>
-        </ul>
-      </div>
-      <div class="plan-card">
         <h4>🌐 홈페이지 개선</h4>
         <ul>
-          <li>5월 27일 업로드 예정 홈페이지 콘텐츠 기점 모바일 Shop 카테고리 배너 노출 정상화 점검</li>
+          <li>리뉴얼 시 코드 오작동된 부분이 있어 수정 진행</li>
           <li>콘텐츠 열람 → 제품 구매 전환 흐름 완성 여부 모니터링</li>
+          <li>에어라이트 vs 얼티밋라이트 비교 저널 1주차·2주차 누적 성과 추가 분석 및 라인업 비교형 콘텐츠 정례화 검토</li>
         </ul>
       </div>
       <div class="plan-card">
         <h4>✈️ 해외 계정 및 인플루언서</h4>
         <ul>
           <li>5월 마지막 주 진행 중인 해외 콘텐츠 프로젝트 기획 기반 본격 운영 착수</li>
-          <li>5월 22일 다운라이너 프로 190 야외컷 업로드 후 인사이트 분석 및 다음 콘텐츠 방향성 수립</li>
           <li>신규 해외 인플루언서 발굴 및 협찬 콘텐츠 제작 재추진</li>
         </ul>
       </div>
       <div class="plan-card">
         <h4>🤝 대외 협업</h4>
         <ul>
-          <li>브랜드 콘텐츠 스토리텔링 기반 작업 본격 착수 (디자이너 협업)</li>
-          <li>존뮤어트레일(JMT) 국내 훈련 일정 확인 후 콘텐츠 작업 가능 범위 확인 — 협업 콘텐츠 제작 가능성 타진</li>
+          <li>브랜드 콘텐츠 스토리텔링 기반 작업 본격 착수 (디자이너와 협업)</li>
+          <li>존뮤어트레일(JMT) 국내 훈련 일정 확인 후 콘텐츠 작업 가능 범위 확인 예정 — 협업 콘텐츠 제작 가능성 타진 및 기획 방향 수립</li>
         </ul>
       </div>
       <div class="plan-card">
         <h4>💬 CRM 마케팅</h4>
         <ul>
-          <li>카카오 비즈니스 메시지 관련 미해결 사항 개선 — 5월 마지막 주 본격 진행, 6월 내 운영 정상화 목표</li>
-          <li>AI 활용 메시지 콘텐츠 자동화 및 개선 방향 병행 검토</li>
+          <li>카카오 비즈니스 메시지 관련 미해결 사항 개선 작업 진행 — 5월 마지막 주부터 본격 진행하여 6월 내 운영 정상화 목표</li>
+          <li>AI 활용한 메시지 콘텐츠 자동화 및 개선 방향 병행 검토</li>
         </ul>
       </div>
       <div class="plan-card">
@@ -569,14 +782,10 @@
         </ul>
       </div>
     </div>
-
-    <div class="callout warn" style="margin-top:24px;">
-      ※ 5월 23일~31일 기간의 업무 내용(베이스드인네이처 전화 이벤트, 해외 콘텐츠 업로드 인사이트, 5월 27일 홈페이지 콘텐츠 성과, 해외 계정 프로젝트 기획, CRM 마케팅 착수 결과)은 <strong>6월 월간 보고서에 통합하여 보고할 예정</strong>입니다.
-    </div>
   </section>
 
   <div class="footer">
-    © 2026 Marketing Monthly Report · 작성일 2026.05.22 · 마케팅팀 이상희
+    © 2026 Marketing Monthly Report · 작성일 2026.05.29 · 마케팅팀 이상희
   </div>
 
 </div>
@@ -600,7 +809,7 @@ new Chart(document.getElementById('followerChart'), {
     labels: ['3월', '4월', '5월'],
     datasets: [{
       label: '순증 (명)',
-      data: [102, 144, 208],
+      data: [102, 144, 213],
       backgroundColor: [brandColors.lighter, brandColors.light, brandColors.primary],
       borderRadius: 8
     }]
@@ -659,14 +868,15 @@ new Chart(document.getElementById('conversionChart'), {
   }
 });
 
-// ④ 스토리
+// ④ 스토리 (씨씨레터 포함)
 new Chart(document.getElementById('storyChart'), {
   type: 'bar',
   data: {
-    labels: ['에어라이트 400 재입고','OOS 전시 안내','OOS 판매 안내','위드 꼴로르','위드 꼴로르 vol.3','썸머라이트 500 재입고'],
+    labels: ['에어라이트 400 재입고','OOS 전시 안내','OOS 판매 안내','위드 꼴로르','위드 꼴로르 vol.3','썸머라이트 500 재입고','씨씨레터'],
     datasets: [
-      { label: '조회수', data: [1594,1592,1442,639,932,1081], backgroundColor: brandColors.primary, borderRadius: 6 },
-      { label: '프로필 활동', data: [41,12,55,5,15,8], backgroundColor: brandColors.warning, borderRadius: 6 }
+      { label: '조회수', data: [1594,1592,1442,639,932,1081,1577], backgroundColor: brandColors.primary, borderRadius: 6 },
+      { label: '프로필 활동', data: [41,12,55,5,15,8,25], backgroundColor: brandColors.warning, borderRadius: 6 },
+      { label: '링크 클릭', data: [0,0,0,0,0,33,156], backgroundColor: brandColors.success, borderRadius: 6 }
     ]
   },
   options: {
@@ -675,11 +885,65 @@ new Chart(document.getElementById('storyChart'), {
   }
 });
 
-// ⑤ OOS 판매
+// ⑤ 인스타그램 채널 4월 vs 5월
+new Chart(document.getElementById('instaCompareChart'), {
+  type: 'bar',
+  data: {
+    labels: ['유입수 (회)', '매출액 (만원)', '주문건수 (건)', '전환율 (×10, %)'],
+    datasets: [
+      { label: '4월', data: [1005, 320.5, 8, 8], backgroundColor: brandColors.lighter, borderRadius: 6 },
+      { label: '5월', data: [1106, 149.5, 4, 4], backgroundColor: brandColors.primary, borderRadius: 6 }
+    ]
+  },
+  options: {
+    plugins: {
+      datalabels: { color: '#333', anchor: 'end', align: 'end', font: { size: 10 } }
+    },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// ⑥ 다운라이너 프로 190 매출 비교
+new Chart(document.getElementById('dpSalesChart'), {
+  type: 'bar',
+  data: {
+    labels: ['총 매출액 (만원)', '주문건수 (건)', '화이트 그레이 (만원)', '세이지 그린 (만원)'],
+    datasets: [
+      { label: '4월', data: [667, 18, 480.5, 186.5], backgroundColor: brandColors.lighter, borderRadius: 6 },
+      { label: '5월', data: [1296.5, 33, 1035, 261.5], backgroundColor: brandColors.primary, borderRadius: 6 }
+    ]
+  },
+  options: {
+    plugins: {
+      datalabels: { color: '#333', anchor: 'end', align: 'end', font: { size: 10 } }
+    },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// ⑦ 유입 채널 도넛
+new Chart(document.getElementById('trafficChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['네이버 검색', '직접 유입/즐겨찾기', '구글 검색', '인스타그램', '기타'],
+    datasets: [{
+      data: [65.9, 20.1, 6.1, 2.7, 5.2],
+      backgroundColor: [brandColors.primary, brandColors.light, brandColors.warning, brandColors.accent, brandColors.gray]
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 11 } } },
+      datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => v + '%' }
+    }
+  }
+});
+
+// ⑧ OOS 판매 추이
 new Chart(document.getElementById('oosSalesChart'), {
   type: 'bar',
   data: {
-    labels: ['행사 이전 2주\n(4/24~5/7)', '행사 이후\n(5/9~현재)'],
+    labels: ['행사 이전 2주', '행사 이후'],
     datasets: [{
       label: '판매 수량 (개)',
       data: [11, 18],
@@ -697,7 +961,23 @@ new Chart(document.getElementById('oosSalesChart'), {
   }
 });
 
-
+// ⑨ OOS 손익 도넛
+new Chart(document.getElementById('oosProfitDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['순수익', '총 지출'],
+    datasets: [{
+      data: [4021000, 4163416],
+      backgroundColor: [brandColors.success, brandColors.accent]
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 11 } } },
+      datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => (v/10000).toFixed(0) + '만원' }
+    }
+  }
+});
 </script>
 
 </body>
